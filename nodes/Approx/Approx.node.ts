@@ -6,6 +6,7 @@ import {
     INodeTypeDescription,
     JsonObject,
     NodeApiError,
+    NodeConnectionTypes,
     NodeOperationError,
 } from 'n8n-workflow';
 
@@ -23,8 +24,8 @@ export class Approx implements INodeType {
         subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
         description: 'Automate Approx construction cost-estimation and quantity-takeoff workflows.',
         defaults: { name: 'Approx' },
-        inputs: ['main'] as any,
-        outputs: ['main'] as any,
+        inputs: [NodeConnectionTypes.Main],
+        outputs: [NodeConnectionTypes.Main],
         credentials: [{ name: 'approxOAuth2Api', required: true }],
         properties: [
             // =========================================================
