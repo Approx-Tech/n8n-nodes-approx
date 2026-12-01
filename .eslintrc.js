@@ -40,6 +40,14 @@ module.exports = {
             files: ['./nodes/**/*.ts'],
             plugins: ['eslint-plugin-n8n-nodes-base'],
             extends: ['plugin:n8n-nodes-base/nodes'],
+            rules: {
+                // The node declares its connections as `[NodeConnectionTypes.Main]` — the typed form n8n's
+                // community-package review requires (`@n8n/community-nodes/no-unsafe-connection-type-cast`,
+                // 2026-11-30: "remove the `as any` cast on inputs / outputs"). These two legacy rules still
+                // demand the untyped `['main']` literal, which does not compile without that cast.
+                'n8n-nodes-base/node-class-description-inputs-wrong-regular-node': 'off',
+                'n8n-nodes-base/node-class-description-outputs-wrong': 'off',
+            },
         },
     ],
 };
