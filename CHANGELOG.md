@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.13.1] - 2026-12-01
+
+### Fixed
+
+- **The node's connections are declared with the typed `NodeConnectionTypes.Main`** instead of `['main'] as any`,
+  as n8n's community-package review requires (`@n8n/community-nodes/no-unsafe-connection-type-cast`). No
+  behaviour changes.
+
 ## [0.13.0] - 2026-11-22
 
 ### Changed
