@@ -331,7 +331,7 @@ defaults nothing: the report currency (1 = TRY, 2 = USD, 3 = EUR), the day whose
 project uses (`YYYY-MM-DD`; a weekend or holiday resolves to the last published day before it, a
 future date is refused) and the rate type (1 = forex buying, 2 = forex selling, 3 = banknote buying,
 4 = banknote selling). The convention when nothing says otherwise: TRY, the first day of the current
-month, banknote selling (efektif satış).
+month, banknote selling.
 
 The pricing period (`Pricing Period Start` / `End`, `YYYY-MM-DD`) must be one of the periods the
 organization's pricing libraries hold for that year: pick a `validDates` entry from

@@ -599,7 +599,7 @@ export class Approx implements INodeType {
                     { name: 'USD', value: 2 },
                 ],
                 displayOptions: { show: { resource: ['project'], operation: ['create'] } },
-                description: 'The currency the reports of the project are generated in (rapor para birimi); the API stores it with the TCMB bulletin of the rate date',
+                description: 'The currency the reports of the project are generated in; the API stores it with the TCMB bulletin of the rate date',
             },
             {
                 displayName: 'Rate Date',
@@ -609,7 +609,7 @@ export class Approx implements INodeType {
                 default: '',
                 placeholder: '2026-12-01',
                 displayOptions: { show: { resource: ['project'], operation: ['create'] } },
-                description: 'The day whose TCMB bulletin the project uses (kur tarihi), YYYY-MM-DD — the first day of the current month by convention; a weekend or holiday resolves to the last published day before it, a future date is refused by the API',
+                description: 'The day whose TCMB bulletin the project uses, YYYY-MM-DD — the first day of the current month by convention; a weekend or holiday resolves to the last published day before it, a future date is refused by the API',
             },
             {
                 displayName: 'Rate Type',
@@ -618,13 +618,13 @@ export class Approx implements INodeType {
                 required: true,
                 default: 4,
                 options: [
-                    { name: 'Banknote Buying (Efektif Alış)', value: 3 },
-                    { name: 'Banknote Selling (Efektif Satış)', value: 4 },
-                    { name: 'Forex Buying (Döviz Alış)', value: 1 },
-                    { name: 'Forex Selling (Döviz Satış)', value: 2 },
+                    { name: 'Banknote Buying', value: 3 },
+                    { name: 'Banknote Selling', value: 4 },
+                    { name: 'Forex Buying', value: 1 },
+                    { name: 'Forex Selling', value: 2 },
                 ],
                 displayOptions: { show: { resource: ['project'], operation: ['create'] } },
-                description: 'The TCMB rate type the project uses (kur türü); banknote selling (efektif satış) by convention',
+                description: 'The TCMB rate type the project uses; banknote selling by convention',
             },
             {
                 displayName: 'Project Name',
