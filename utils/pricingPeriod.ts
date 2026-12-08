@@ -20,6 +20,14 @@ function parseDateOnly(value: string): Date | undefined {
 }
 
 /**
+ * Checks a single YYYY-MM-DD value the way the Approx API reads it (US-I-B-024: the project's rate date).
+ * Returns the error to show, or undefined when the date is valid.
+ */
+export function dateOnlyError(label: string, value: string): string | undefined {
+    return parseDateOnly(value) ? undefined : `${label} must be a date in YYYY-MM-DD format (got "${value}").`;
+}
+
+/**
  * Checks a project pricing period the way the Approx API does before the request is sent:
  * both values YYYY-MM-DD, the start not after the end, both in the same calendar year.
  * Returns the error to show, or undefined when the period is valid.
