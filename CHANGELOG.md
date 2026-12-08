@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **Project › Create takes the currency settings** the Approx API now requires (US-I-B-024): `Report Currency`
+  (TRY · USD · EUR), `Rate Date` (`YYYY-MM-DD`, the day whose TCMB bulletin the project uses) and `Rate Type`
+  (forex / banknote, buying / selling). The node checks the date's format locally; the API refuses a future date
+  and a missing or unknown value.
+
 ## [0.13.1] - 2026-12-01
 
 ### Fixed

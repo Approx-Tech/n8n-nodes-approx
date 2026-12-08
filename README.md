@@ -319,9 +319,19 @@ the id n8n assigns to your saved Approx OAuth2 API credential.
   "carriagePercentage": 0.04,
   "expandCustomPricings": false,
   "pricingPeriodStart": "2026-01-01",
-  "pricingPeriodEnd": "2026-12-31"
+  "pricingPeriodEnd": "2026-12-31",
+  "reportCurrency": 1,
+  "rateDate": "2026-12-01",
+  "rateType": 4
 }
 ```
+
+The currency settings (`Report Currency`, `Rate Date`, `Rate Type`) are required by the API, which
+defaults nothing: the report currency (1 = TRY, 2 = USD, 3 = EUR), the day whose TCMB bulletin the
+project uses (`YYYY-MM-DD`; a weekend or holiday resolves to the last published day before it, a
+future date is refused) and the rate type (1 = forex buying, 2 = forex selling, 3 = banknote buying,
+4 = banknote selling). The convention when nothing says otherwise: TRY, the first day of the current
+month, banknote selling (efektif satış).
 
 The pricing period (`Pricing Period Start` / `End`, `YYYY-MM-DD`) must be one of the periods the
 organization's pricing libraries hold for that year: pick a `validDates` entry from

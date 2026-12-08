@@ -11,7 +11,7 @@ import {
 } from 'n8n-workflow';
 
 import { approxApiRequest, buildDqbQuery, readUploadOutcome, unwrapList } from '../../utils/GenericFunctions';
-import { pricingPeriodError } from '../../utils/pricingPeriod';
+import { dateOnlyError, pricingPeriodError } from '../../utils/pricingPeriod';
 
 export class Approx implements INodeType {
     description: INodeTypeDescription = {
@@ -586,6 +586,45 @@ export class Approx implements INodeType {
                 default: false,
                 displayOptions: { show: { resource: ['project'], operation: ['create'] } },
                 description: 'Whether to expand custom pricings into individual rows',
+            },
+            {
+                displayName: 'Report Currency',
+                name: 'reportCurrency',
+                type: 'options',
+                required: true,
+                default: 1,
+                options: [
+                    { name: 'EUR', value: 3 },
+                    { name: 'TRY', value: 1 },
+                    { name: 'USD', value: 2 },
+                ],
+                displayOptions: { show: { resource: ['project'], operation: ['create'] } },
+                description: 'The currency the reports of the project are generated in (rapor para birimi); the API stores it with the TCMB bulletin of the rate date',
+            },
+            {
+                displayName: 'Rate Date',
+                name: 'rateDate',
+                type: 'string',
+                required: true,
+                default: '',
+                placeholder: '2026-12-01',
+                displayOptions: { show: { resource: ['project'], operation: ['create'] } },
+                description: 'The day whose TCMB bulletin the project uses (kur tarihi), YYYY-MM-DD — the first day of the current month by convention; a weekend or holiday resolves to the last published day before it, a future date is refused by the API',
+            },
+            {
+                displayName: 'Rate Type',
+                name: 'rateType',
+                type: 'options',
+                required: true,
+                default: 4,
+                options: [
+                    { name: 'Banknote Buying (Efektif Alış)', value: 3 },
+                    { name: 'Banknote Selling (Efektif Satış)', value: 4 },
+                    { name: 'Forex Buying (Döviz Alış)', value: 1 },
+                    { name: 'Forex Selling (Döviz Satış)', value: 2 },
+                ],
+                displayOptions: { show: { resource: ['project'], operation: ['create'] } },
+                description: 'The TCMB rate type the project uses (kur türü); banknote selling (efektif satış) by convention',
             },
             {
                 displayName: 'Project Name',
@@ -1237,6 +1276,11 @@ export class Approx implements INodeType {
                         if (periodError) {
                             throw new NodeOperationError(this.getNode(), periodError, { itemIndex: i });
                         }
+                        const rateDate = (this.getNodeParameter('rateDate', i) as string).trim();
+                        const rateDateError = dateOnlyError('Rate Date', rateDate);
+                        if (rateDateError) {
+                            throw new NodeOperationError(this.getNode(), rateDateError, { itemIndex: i });
+                        }
                         const body = {
                             projectName: this.getNodeParameter('projectName', i) as string,
                             authorityId: this.getNodeParameter('authorityId', i) as string,
@@ -1246,6 +1290,10 @@ export class Approx implements INodeType {
                             reportTemplateId: this.getNodeParameter('reportTemplateId', i) as string,
                             carriagePercentage: this.getNodeParameter('carriagePercentage', i) as number,
                             expandCustomPricings: this.getNodeParameter('expandCustomPricings', i, false) as boolean,
+                            // US-I-B-024: the currency settings the API requires — the enums as their numbers
+                            reportCurrency: this.getNodeParameter('reportCurrency', i) as number,
+                            rateDate,
+                            rateType: this.getNodeParameter('rateType', i) as number,
                         };
                         const res = await approxApiRequest.call(this, 'POST', '/api/integrations/projects', body);
                         returnData.push({ json: res, pairedItem: { item: i } });
