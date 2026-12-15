@@ -10,9 +10,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- **Project › Create — `Report Language`** (`reportLanguage`, required: Turkish = 1, English = 2). The Approx API
-  now requires the language the project's reports and Excel files are written in (US-W01-007) and defaults
-  nothing; a workflow saved before this version must set it before its next run.
+- **Project › Create — `Report Culture`** (`reportCulture`, required: `tr-TR`, `en-TR` or `en-US`). The Approx API
+  now requires the culture the project's reports and Excel files are written and formatted in (US-W01-007) and
+  defaults nothing; a workflow saved before this version must set it before its next run.
 
 ### Changed
 

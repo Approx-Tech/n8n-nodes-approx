@@ -627,17 +627,18 @@ export class Approx implements INodeType {
                 description: 'The TCMB rate type the project uses; banknote selling by convention',
             },
             {
-                displayName: 'Report Language',
-                name: 'reportLanguage',
+                displayName: 'Report Culture',
+                name: 'reportCulture',
                 type: 'options',
                 required: true,
-                default: 1,
+                default: 'tr-TR',
                 options: [
-                    { name: 'English', value: 2 },
-                    { name: 'Turkish', value: 1 },
+                    { name: 'English (Turkey)', value: 'en-TR' },
+                    { name: 'English (United States)', value: 'en-US' },
+                    { name: 'Turkish', value: 'tr-TR' },
                 ],
                 displayOptions: { show: { resource: ['project'], operation: ['create'] } },
-                description: 'The language the project\'s reports and Excel files are written in (US-W01-007); required by the API, no default on the server',
+                description: 'The culture the project\'s reports and Excel files are written and formatted in (US-W01-007): a Turkish or English culture name; required by the API, no default on the server',
             },
             {
                 displayName: 'Project Name',
@@ -1307,8 +1308,8 @@ export class Approx implements INodeType {
                             reportCurrency: this.getNodeParameter('reportCurrency', i) as number,
                             rateDate,
                             rateType: this.getNodeParameter('rateType', i) as number,
-                            // US-W01-007: the report language the API requires — the enum as its number
-                            reportLanguage: this.getNodeParameter('reportLanguage', i) as number,
+                            // US-W01-007: the report culture the API requires
+                            reportCulture: this.getNodeParameter('reportCulture', i) as string,
                         };
                         const res = await approxApiRequest.call(this, 'POST', '/api/integrations/projects', body);
                         returnData.push({ json: res, pairedItem: { item: i } });
