@@ -627,6 +627,19 @@ export class Approx implements INodeType {
                 description: 'The TCMB rate type the project uses; banknote selling by convention',
             },
             {
+                displayName: 'Report Language',
+                name: 'reportLanguage',
+                type: 'options',
+                required: true,
+                default: 1,
+                options: [
+                    { name: 'English', value: 2 },
+                    { name: 'Turkish', value: 1 },
+                ],
+                displayOptions: { show: { resource: ['project'], operation: ['create'] } },
+                description: 'The language the project\'s reports and Excel files are written in (US-W01-007); required by the API, no default on the server',
+            },
+            {
                 displayName: 'Project Name',
                 name: 'projectName',
                 type: 'string',
@@ -1294,6 +1307,8 @@ export class Approx implements INodeType {
                             reportCurrency: this.getNodeParameter('reportCurrency', i) as number,
                             rateDate,
                             rateType: this.getNodeParameter('rateType', i) as number,
+                            // US-W01-007: the report language the API requires — the enum as its number
+                            reportLanguage: this.getNodeParameter('reportLanguage', i) as number,
                         };
                         const res = await approxApiRequest.call(this, 'POST', '/api/integrations/projects', body);
                         returnData.push({ json: res, pairedItem: { item: i } });

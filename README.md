@@ -322,9 +322,13 @@ the id n8n assigns to your saved Approx OAuth2 API credential.
   "pricingPeriodEnd": "2026-12-31",
   "reportCurrency": 1,
   "rateDate": "2026-12-01",
-  "rateType": 4
+  "rateType": 4,
+  "reportLanguage": 1
 }
 ```
+
+`Report Language` (`reportLanguage`: 1 = Turkish, 2 = English) is the language the project's reports and
+Excel files are written in; the API requires it and defaults nothing.
 
 The currency settings (`Report Currency`, `Rate Date`, `Rate Type`) are required by the API, which
 defaults nothing: the report currency (1 = TRY, 2 = USD, 3 = EUR), the day whose TCMB bulletin the

@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [0.16.0] - 2026-12-15
 
+### Added
+
+- **Project › Create — `Report Language`** (`reportLanguage`, required: Turkish = 1, English = 2). The Approx API
+  now requires the language the project's reports and Excel files are written in (US-W01-007) and defaults
+  nothing; a workflow saved before this version must set it before its next run.
+
 ### Changed
 
 - **Takeoff Template › Get Many — `Culture` is now the language of the names** (shown as `Name Language`; the
