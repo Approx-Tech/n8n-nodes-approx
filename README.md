@@ -437,7 +437,8 @@ A list row says whether the authority has a logo (`hasLogo`) and never carries t
 {
   "id": "b3d20b6c-7d6f-4f02-9c54-3c1c1c5a4e22",
   "name": "Konut — Standart Şablon",
-  "culture": "tr-TR",
+  "nameTr": "Konut — Standart Şablon",
+  "nameEn": "Housing — Standard Template",
   "version": 3
 }
 ```

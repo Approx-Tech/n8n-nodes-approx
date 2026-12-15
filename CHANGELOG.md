@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [0.16.0] - 2026-12-15
 
+### Removed
+
+- **The `culture` output field of the takeoff template reads** (Get Many, Get): a template no longer carries a
+  culture — every template is bilingual and the names answer in the language `Culture` asks for (US-W14-035).
+  Workflows reading `culture` from a template row must read the project's `reportCulture` instead.
+
 ### Added
 
 - **Project › Create — `Report Culture`** (`reportCulture`, required: `tr-TR`, `en-TR` or `en-US`). The Approx API
