@@ -327,8 +327,10 @@ the id n8n assigns to your saved Approx OAuth2 API credential.
 }
 ```
 
-`Report Culture` (`reportCulture`: `tr-TR`, `en-TR` or `en-US`) is the culture the project's reports and Excel
-files are written and formatted in; the API requires it and defaults nothing.
+`Report Culture` (`reportCulture`: `tr-TR` or `en-US`) is the culture the project's reports and Excel
+files are written and formatted in; the API requires it and defaults nothing. The currency symbol comes from the
+report currency, so the culture decides the separators and the labels' language only. `Project › Update` takes
+it as an optional `Report Culture` (`Keep Current` leaves it as it is).
 
 The currency settings (`Report Currency`, `Rate Date`, `Rate Type`) are required by the API, which
 defaults nothing: the report currency (1 = TRY, 2 = USD, 3 = EUR), the day whose TCMB bulletin the

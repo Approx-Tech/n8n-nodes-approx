@@ -16,7 +16,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- **Project › Create — `Report Culture`** (`reportCulture`, required: `tr-TR`, `en-TR` or `en-US`). The Approx API
+- **Project › Update — `Report Culture`** (`reportCulture`, optional: `Keep Current`, `tr-TR` or `en-US`) changes
+  the culture the project's reports and Excel files are written in; the API keeps it when the field is absent.
+- **Project › Create — `Report Culture`** (`reportCulture`, required: `tr-TR` or `en-US` — one English, the currency
+  symbol comes from the report currency and the culture decides the separators only). The Approx API
   now requires the culture the project's reports and Excel files are written and formatted in (US-W01-007) and
   defaults nothing; a workflow saved before this version must set it before its next run.
 

@@ -633,12 +633,11 @@ export class Approx implements INodeType {
                 required: true,
                 default: 'tr-TR',
                 options: [
-                    { name: 'English (Turkey)', value: 'en-TR' },
                     { name: 'English (United States)', value: 'en-US' },
                     { name: 'Turkish', value: 'tr-TR' },
                 ],
                 displayOptions: { show: { resource: ['project'], operation: ['create'] } },
-                description: 'The culture the project\'s reports and Excel files are written and formatted in (US-W01-007): a Turkish or English culture name; required by the API, no default on the server',
+                description: 'The culture the project\'s reports and Excel files are written and formatted in (US-W01-007): Turkish (tr-TR) or English (en-US) — the currency symbol comes from the report currency, the culture decides the separators and the labels\' language; required by the API, no default on the server',
             },
             {
                 displayName: 'Project Name',
@@ -684,6 +683,19 @@ export class Approx implements INodeType {
                 default: false,
                 displayOptions: { show: { resource: ['project'], operation: ['update'] } },
                 description: 'Whether to expand custom pricings into individual rows',
+            },
+            {
+                displayName: 'Report Culture',
+                name: 'reportCulture',
+                type: 'options',
+                default: '',
+                options: [
+                    { name: 'Keep Current', value: '' },
+                    { name: 'English (United States)', value: 'en-US' },
+                    { name: 'Turkish', value: 'tr-TR' },
+                ],
+                displayOptions: { show: { resource: ['project'], operation: ['update'] } },
+                description: 'Optional: the culture the project\'s reports and Excel files are written and formatted in; Keep Current leaves it as it is',
             },
             {
                 displayName: 'Filters',
@@ -1321,7 +1333,11 @@ export class Approx implements INodeType {
                             reportTemplateId: this.getNodeParameter('reportTemplateId', i) as string,
                             carriagePercentage: this.getNodeParameter('carriagePercentage', i) as number,
                             expandCustomPricings: this.getNodeParameter('expandCustomPricings', i, false) as boolean,
-                        };
+                        } as IDataObject;
+                        const reportCulture = this.getNodeParameter('reportCulture', i, '') as string;
+                        if (reportCulture) {
+                            body.reportCulture = reportCulture;
+                        }
                         const res = await approxApiRequest.call(this, 'PUT', `/api/integrations/projects/${id}`, body);
                         returnData.push({ json: res ?? { success: true }, pairedItem: { item: i } });
                     } else if (operation === 'delete') {
