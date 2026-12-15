@@ -6,6 +6,36 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-15
+
+### Changed
+
+- **Takeoff Template › Get Many — `Culture` is now the language of the names** (shown as `Name Language`; the
+  parameter's key stays `culture`, so saved workflows keep their value). `tr` (the default) or `en`; a regional
+  value such as `tr-TR`, `en-US` or the retired `en-TR` is read by its language, and an empty value answers in
+  Turkish. It no longer filters the list: every template of the workspace is listed once, each row with `name` in
+  the language asked and `nameTr` / `nameEn` beside it. A workflow saved with `culture = en-TR` now lists every
+  template with its English name instead of the English per-culture copies. Another language (such as `de-DE`) is
+  refused with HTTP 400.
+- **The Approx API's other template reads** (Get, Report Template › Get Many, Property Type › Get by Takeoff
+  Template / Get by Project) take the same `culture` and drop the `language` query parameter; the node sends
+  neither on them, so they answer with the Turkish names, as before.
+
+### Migration note — the merged template ids
+
+- With the bilingual template release, Approx merges each workspace's English per-culture template copies into
+  their Turkish templates. Every template, level (property type) and part id of an English copy is re-pointed to
+  the Turkish template's id **inside the Approx database only**: an id stored in a saved workflow (a
+  `takeoffTemplateId`, a `propertyTypeId`, a `reportTemplateId` of an English copy) is retired and must be replaced
+  by the Turkish id. A retired id answers like any unknown id — HTTP 400 with `Errors[]` today (the node sends no
+  `X-Approx-Errors` header; HTTP 404 under it).
+- The ids are per workspace. The merge's dry run (US-W14-026) writes the map for each workspace — every English
+  template, level and part id beside the Turkish id that replaces it; ask your Approx contact for your workspace's
+  map, or list the templates again with Takeoff Template › Get Many and Property Type › Get by Takeoff Template.
+- The property create's body keys do not change: they stay built from the Turkish level names whatever the
+  language asked, so the keys a workflow saved before the release keep working on the merged template; the English
+  level names make no new key.
+
 ## [0.14.0] - 2026-12-08
 
 ### Added

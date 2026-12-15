@@ -1043,18 +1043,18 @@ export class Approx implements INodeType {
                 default: 'getMany',
                 options: [
                     { name: 'Get', value: 'get', action: 'Get a takeoff template', description: 'Retrieve a takeoff template by ID' },
-                    { name: 'Get Many', value: 'getMany', action: 'Get many takeoff templates', description: 'List takeoff templates for the tenant in a given culture' },
+                    { name: 'Get Many', value: 'getMany', action: 'Get many takeoff templates', description: 'List every takeoff template of the tenant once, with the names in the language asked' },
                 ],
             },
             {
-                displayName: 'Culture',
+                displayName: 'Name Language',
                 name: 'culture',
                 type: 'string',
-                required: true,
-                default: 'tr-TR',
-                placeholder: 'tr-TR',
+                default: 'tr',
+                placeholder: 'tr',
                 displayOptions: { show: { resource: ['takeoffTemplate'], operation: ['getMany'] } },
-                description: 'Template culture (e.g. tr-TR, en-US)',
+                description:
+                    'Language of the template names: tr (default) or en. A regional value such as tr-TR or en-US is read by its language. It no longer filters the list: every template is listed once, with nameTr and nameEn beside the name.',
             },
             {
                 displayName: 'Takeoff Template ID',
@@ -1406,8 +1406,9 @@ export class Approx implements INodeType {
                     // ---------- Takeoff Template ----------
                 } else if (resource === 'takeoffTemplate') {
                     if (operation === 'getMany') {
-                        const culture = this.getNodeParameter('culture', i) as string;
-                        const res = await approxApiRequest.call(this, 'GET', '/api/integrations/templates/takeoff', undefined, { culture });
+                        const culture = ((this.getNodeParameter('culture', i, '') as string) ?? '').trim();
+                        const qs: IDataObject = culture ? { culture } : {};
+                        const res = await approxApiRequest.call(this, 'GET', '/api/integrations/templates/takeoff', undefined, qs);
                         const { items: rows } = unwrapList(res);
                         returnData.push(...rows.map((json) => ({ json, pairedItem: { item: i } })));
                     } else if (operation === 'get') {
