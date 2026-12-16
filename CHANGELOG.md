@@ -28,13 +28,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Takeoff Template › Get Many — `Culture` is now the language of the names** (shown as `Name Language`; the
   parameter's key stays `culture`, so saved workflows keep their value). `tr` (the default) or `en`; a regional
   value such as `tr-TR`, `en-US` or the retired `en-TR` is read by its language, and an empty value answers in
-  Turkish. It no longer filters the list: every template of the workspace is listed once, each row with `name` in
+  the language of the credential's member (Turkish for a credential without one). It no longer filters the list: every template of the workspace is listed once, each row with `name` in
   the language asked and `nameTr` / `nameEn` beside it. A workflow saved with `culture = en-TR` now lists every
   template with its English name instead of the English per-culture copies. Another language (such as `de-DE`) is
   refused with HTTP 400.
 - **The Approx API's other template reads** (Get, Report Template › Get Many, Property Type › Get by Takeoff
   Template / Get by Project) take the same `culture` and drop the `language` query parameter; the node sends
-  neither on them, so they answer with the Turkish names, as before.
+  neither on them, so they answer in the language of the credential's member (Turkish for a credential without one).
 
 ### Migration note — the merged template ids
 
@@ -50,6 +50,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The property create's body keys do not change: they stay built from the Turkish level names whatever the
   language asked, so the keys a workflow saved before the release keep working on the merged template; the English
   level names make no new key.
+
+## [0.15.0] - 2026-12-15
+
+### Changed
+
+- **File › Download** takes a required **File Name** (sent as `fileName`): the API requires the name the file is saved as, so a download without one answered a validation error ([Owner] D-218 (3), check #10).
 
 ## [0.14.0] - 2026-12-08
 

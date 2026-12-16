@@ -156,6 +156,15 @@ export class Approx implements INodeType {
                 description: 'Blob ID of the file to download',
             },
             {
+                displayName: 'File Name',
+                name: 'fileName',
+                type: 'string',
+                required: true,
+                default: '',
+                displayOptions: { show: { resource: ['file'], operation: ['download'] } },
+                description: 'The name the downloaded file is saved as, with its extension (for example report.pdf). The API requires it.',
+            },
+            {
                 displayName: 'Put Output File in Field',
                 name: 'binaryPropertyName',
                 type: 'string',
@@ -1165,13 +1174,14 @@ export class Approx implements INodeType {
                     // ---------- File (download) ----------
                 } else if (resource === 'file' && operation === 'download') {
                     const blobId = this.getNodeParameter('blobId', i) as string;
+                    const fileName = this.getNodeParameter('fileName', i) as string;
                     const binaryPropertyName = this.getNodeParameter('binaryPropertyName', i) as string;
                     const response = (await approxApiRequest.call(
                         this,
                         'GET',
                         `/api/integrations/files/${blobId}/download`,
                         undefined,
-                        {},
+                        { fileName },
                         { encoding: 'arraybuffer', json: false, returnFullResponse: true },
                     )) as { body: Buffer; headers: Record<string, string> };
                     const buffer = Buffer.isBuffer(response.body) ? response.body : Buffer.from(response.body);
@@ -1179,7 +1189,7 @@ export class Approx implements INodeType {
                     const disposition = response.headers?.['content-disposition'] ?? '';
                     const match = /filename\*?=(?:UTF-\d+''|")?([^";]+)/i.exec(disposition);
                     const captured = match?.[1];
-                    const filename = captured ? decodeURIComponent(captured.replace(/"$/, '')) : blobId;
+                    const filename = captured ? decodeURIComponent(captured.replace(/"$/, '')) : fileName;
                     const binaryData = await this.helpers.prepareBinaryData(buffer, filename, contentType);
                     returnData.push({ json: { blobId, filename, mimeType: contentType }, binary: { [binaryPropertyName]: binaryData }, pairedItem: { item: i } });
 
