@@ -636,6 +636,19 @@ export class Approx implements INodeType {
                 description: 'The TCMB rate type the project uses; banknote selling by convention',
             },
             {
+                displayName: 'Report Culture',
+                name: 'reportCulture',
+                type: 'options',
+                required: true,
+                default: 'tr-TR',
+                options: [
+                    { name: 'English (United States)', value: 'en-US' },
+                    { name: 'Turkish', value: 'tr-TR' },
+                ],
+                displayOptions: { show: { resource: ['project'], operation: ['create'] } },
+                description: 'The culture the project\'s reports and Excel files are written and formatted in (US-W01-007): Turkish (tr-TR) or English (en-US) — the currency symbol comes from the report currency, the culture decides the separators and the labels\' language; required by the API, no default on the server',
+            },
+            {
                 displayName: 'Project Name',
                 name: 'projectName',
                 type: 'string',
@@ -679,6 +692,19 @@ export class Approx implements INodeType {
                 default: false,
                 displayOptions: { show: { resource: ['project'], operation: ['update'] } },
                 description: 'Whether to expand custom pricings into individual rows',
+            },
+            {
+                displayName: 'Report Culture',
+                name: 'reportCulture',
+                type: 'options',
+                default: '',
+                options: [
+                    { name: 'Keep Current', value: '' },
+                    { name: 'English (United States)', value: 'en-US' },
+                    { name: 'Turkish', value: 'tr-TR' },
+                ],
+                displayOptions: { show: { resource: ['project'], operation: ['update'] } },
+                description: 'Optional: the culture the project\'s reports and Excel files are written and formatted in; Keep Current leaves it as it is',
             },
             {
                 displayName: 'Filters',
@@ -1052,18 +1078,18 @@ export class Approx implements INodeType {
                 default: 'getMany',
                 options: [
                     { name: 'Get', value: 'get', action: 'Get a takeoff template', description: 'Retrieve a takeoff template by ID' },
-                    { name: 'Get Many', value: 'getMany', action: 'Get many takeoff templates', description: 'List takeoff templates for the tenant in a given culture' },
+                    { name: 'Get Many', value: 'getMany', action: 'Get many takeoff templates', description: 'List every takeoff template of the tenant once, with the names in the language asked' },
                 ],
             },
             {
-                displayName: 'Culture',
+                displayName: 'Name Language',
                 name: 'culture',
                 type: 'string',
-                required: true,
-                default: 'tr-TR',
-                placeholder: 'tr-TR',
+                default: 'tr',
+                placeholder: 'tr',
                 displayOptions: { show: { resource: ['takeoffTemplate'], operation: ['getMany'] } },
-                description: 'Template culture (e.g. tr-TR, en-US)',
+                description:
+                    'Language of the template names: tr (default) or en. A regional value such as tr-TR or en-US is read by its language. It no longer filters the list: every template is listed once, with nameTr and nameEn beside the name.',
             },
             {
                 displayName: 'Takeoff Template ID',
@@ -1304,6 +1330,8 @@ export class Approx implements INodeType {
                             reportCurrency: this.getNodeParameter('reportCurrency', i) as number,
                             rateDate,
                             rateType: this.getNodeParameter('rateType', i) as number,
+                            // US-W01-007: the report culture the API requires
+                            reportCulture: this.getNodeParameter('reportCulture', i) as string,
                         };
                         const res = await approxApiRequest.call(this, 'POST', '/api/integrations/projects', body);
                         returnData.push({ json: res, pairedItem: { item: i } });
@@ -1315,7 +1343,11 @@ export class Approx implements INodeType {
                             reportTemplateId: this.getNodeParameter('reportTemplateId', i) as string,
                             carriagePercentage: this.getNodeParameter('carriagePercentage', i) as number,
                             expandCustomPricings: this.getNodeParameter('expandCustomPricings', i, false) as boolean,
-                        };
+                        } as IDataObject;
+                        const reportCulture = this.getNodeParameter('reportCulture', i, '') as string;
+                        if (reportCulture) {
+                            body.reportCulture = reportCulture;
+                        }
                         const res = await approxApiRequest.call(this, 'PUT', `/api/integrations/projects/${id}`, body);
                         returnData.push({ json: res ?? { success: true }, pairedItem: { item: i } });
                     } else if (operation === 'delete') {
@@ -1416,8 +1448,9 @@ export class Approx implements INodeType {
                     // ---------- Takeoff Template ----------
                 } else if (resource === 'takeoffTemplate') {
                     if (operation === 'getMany') {
-                        const culture = this.getNodeParameter('culture', i) as string;
-                        const res = await approxApiRequest.call(this, 'GET', '/api/integrations/templates/takeoff', undefined, { culture });
+                        const culture = ((this.getNodeParameter('culture', i, '') as string) ?? '').trim();
+                        const qs: IDataObject = culture ? { culture } : {};
+                        const res = await approxApiRequest.call(this, 'GET', '/api/integrations/templates/takeoff', undefined, qs);
                         const { items: rows } = unwrapList(res);
                         returnData.push(...rows.map((json) => ({ json, pairedItem: { item: i } })));
                     } else if (operation === 'get') {
