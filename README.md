@@ -327,6 +327,8 @@ the id n8n assigns to your saved Approx OAuth2 API credential.
 }
 ```
 
+A node older than 0.16.0 sends no `reportCulture`, so its `Project › Create` is refused by the API (400) — upgrade.
+
 `Report Culture` (`reportCulture`: `tr-TR` or `en-US`) is the culture the project's reports and Excel
 files are written and formatted in; the API requires it and defaults nothing. The currency symbol comes from the
 report currency, so the culture decides the separators and the labels' language only. `Project › Update` takes
@@ -441,7 +443,7 @@ A list row says whether the authority has a logo (`hasLogo`) and never carries t
   "name": "Konut — Standart Şablon",
   "nameTr": "Konut — Standart Şablon",
   "nameEn": "Housing — Standard Template",
-  "version": 3
+  "createdAt": "2026-12-01T10:00:00Z"
 }
 ```
 
